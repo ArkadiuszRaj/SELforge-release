@@ -57,6 +57,19 @@ selforge . --no-open        # only the server: open the printed address yourself
 
 ## Using it
 
+The window follows the interface manifest of the family (Start View,
+`docs/manifest-interfejsu.md`, 2.1): a **menu bar** with every command (File, Edit, View,
+Project, Build, Debug, Tasks, Help; a greyed item says why), a **toolbar** (save, undo, redo ·
+Build, Debug / Release, Debug · go to file), the **rail** at the right with the AI and Help
+panels (**F1**: the manual), the console of terminals and serial monitors, the status bar
+with the branch of git. It works by touch too: 44 px targets for a finger, a tooltip when a
+finger is held, Enter and Esc in the console, the panel over the document in a narrow window.
+
+The shared code of the window (`src/client/shell/`) is a copy of View-Launcher's `shell/`
+(shell 2): it is not changed here; fixes and additions go to View-Launcher, and then the
+whole folder is copied again (`rsync -a --delete ../View-Launcher/shell/ src/client/shell/`).
+The interface manifest lives only in View-Launcher: `docs/manifest-interfejsu.md`.
+
 - **tree** on the left: click opens; right click: new file / folder, rename, delete (to the
   trash), copy the path, a terminal in that folder
 - **Ctrl+P** go to a file by a few letters of its path; **Ctrl+S** save, **Ctrl+Shift+S**
@@ -169,7 +182,8 @@ the panel shows the context used and the account's 5-hour and weekly limits.
 
 ## Tasks and the SEL tools
 
-**Tasks ▾** lists what the folder has to run: the targets of its Makefile, CMake
+The **Tasks** menu lists what the folder has to run (looked for as it opens, a submenu per
+source; **Tasks › Run a task…** picks one by a few letters): the targets of its Makefile, CMake
 (configure / build / clean in `build/`), the scripts of package.json, and your own in
 `.selforge/tasks.json` (`[{ "label": …, "command": …, "cwd": … }]`; the menu creates a
 template). **Ctrl+Shift+B** runs the last one again.
@@ -185,7 +199,7 @@ template). **Ctrl+Shift+B** runs the last one again.
 - a task's tab stays when it ends, ✓ or ✗; `file:line:col` of gcc, clang, Python is a link
   to the file at that place
 
-**SELect** and **SELscope** in the toolbar start the planner (`sel-pinmux`, on the pin
+**SELect** (Project › Pins and clocks) and **SELscope** (Debug › SELscope without a session) start the planner (`sel-pinmux`, on the pin
 sheet shown or the folder of the file shown) and the debugger front end (`sel-gdb-web`) in
 a terminal tab; their page opens in a window of its own as soon as they serve it (over SSH:
 through a tunnel). They are looked for in this order:
@@ -199,7 +213,14 @@ through a tunnel). They are looked for in this order:
    `git -C import/SafeEmbeddedLibrary fetch --depth 1 origin tag vX.Y && git -C
    import/SafeEmbeddedLibrary checkout vX.Y`, then commit the submodule
 
-`"tools": { "select": "…", "selview": "…" }` in `~/.config/selforge/settings.json` gives the
+**SELtrace** (**Project › Hardware**) opens the hardware design of the
+firmware: the SELtrace project (a `project.json` of kind `seltrace.project`) in the folder or
+beside it whose SELect link (`rules/select.json`, made by SELtrace's `select.link`) names a
+configuration in this folder (`hwconf/selconfig.json`), else the only SELtrace project there.
+Its viewer's service, `seltrace-gui`, comes from a SELtrace checkout beside or above the folder
+(`SELtrace/gui/bin/seltrace-gui.js`) or from PATH.
+
+`"tools": { "select": "…", "selview": "…", "seltrace": "…" }` in `~/.config/selforge/settings.json` gives the
 commands by hand.
 
 ## SEL projects
@@ -207,8 +228,8 @@ commands by hand.
 **New SEL project…** (start page) makes a firmware project on SEL: the board or any part
 SEL builds (H503/H523/H533/H563, G071, G0B1 with SEL v0.6 to v0.8), RTOS, cooperative RTOS or a
 superloop, the tasks (each a generated handle and a body of yours), SEL as a submodule
-pinned to a release, CMake, SELect's hardware files. **▶ Build** and **🐞 Debug** (SELscope:
-flash, stop at reset) in the toolbar, **Project ▾** for Configure, Flash, SELect. Flash and
+pinned to a release, CMake, SELect's hardware files. **Build**, **Debug / Release** and **Debug** (SELscope:
+flash, stop at reset) in the toolbar, **Project › Project settings…**, **Build › Flash**, **Project ›** SELect and SELtrace. Flash and
 Debug use the chosen ST-LINK, or the only one connected: never the first of several.
 
 ## Licence
