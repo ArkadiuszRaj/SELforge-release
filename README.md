@@ -57,7 +57,7 @@ selforge . --no-open        # only the server: open the printed address yourself
 
 ## Using it
 
-The window follows the interface manifest of the family (Start View,
+The window follows the interface manifest of the family (View-Shell,
 `docs/manifest-interfejsu.md`, 2.1): a **menu bar** with every command (File, Edit, View,
 Project, Build, Debug, Tasks, Help; a greyed item says why), a **toolbar** (save, undo, redo ·
 Build, Debug / Release, Debug · go to file), the **rail** at the right with the AI and Help
@@ -65,10 +65,12 @@ panels (**F1**: the manual), the console of terminals and serial monitors, the s
 with the branch of git. It works by touch too: 44 px targets for a finger, a tooltip when a
 finger is held, Enter and Esc in the console, the panel over the document in a narrow window.
 
-The shared code of the window (`src/client/shell/`) is a copy of View-Launcher's `shell/`
-(shell 2): it is not changed here; fixes and additions go to View-Launcher, and then the
-whole folder is copied again (`rsync -a --delete ../View-Launcher/shell/ src/client/shell/`).
-The interface manifest lives only in View-Launcher: `docs/manifest-interfejsu.md`.
+The shared code of the window (`src/view-shell/shell/`) and of the update
+(`src/view-shell/upgrade/`) is the git submodule `src/view-shell` (the View-Shell repository)
+and is not changed here: fixes and additions go to View-Shell, then the submodule is moved
+(`git -C src/view-shell pull && git add src/view-shell`; its `*.test.ts` run with `npm test`);
+after a clone `git submodule update --init` (make does it). The interface manifest is there
+too, `src/view-shell/docs/manifest-interfejsu.md`.
 
 - **tree** on the left: click opens; right click: new file / folder, rename, delete (to the
   trash), copy the path, a terminal in that folder
@@ -208,10 +210,12 @@ through a tunnel). They are looked for in this order:
    built `tools/gdb-web`, a consumer's `import/SafeEmbeddedLibrary`, the checkouts next to
    it): its version fits the project's files
 2. the installed packages (`sel-pinmux`, `sel-gdb-web` on PATH)
-3. SELforge's own: SEL is a submodule here, `import/SafeEmbeddedLibrary`, pinned to a
-   release as in HAPLA (shallow; `make tools` builds its SELscope). A newer release:
-   `git -C import/SafeEmbeddedLibrary fetch --depth 1 origin tag vX.Y && git -C
-   import/SafeEmbeddedLibrary checkout vX.Y`, then commit the submodule
+3. SELforge's own: SEL is a submodule here, `import/SafeEmbeddedLibrary`, SEL's repository
+   of the releases (`SafeEmbeddedLibrary-release`: a README and the release tags, no sources)
+   pinned to a release as in HAPLA; `make tools` (`tools/sel_tools.sh`) takes the built SELect
+   and SELscope and the package `sel-<tag>.tgz` of that release from its GitHub Release. A
+   newer release: `git -C import/SafeEmbeddedLibrary fetch --depth 1 origin tag vX.Y && git -C
+   import/SafeEmbeddedLibrary checkout vX.Y`, `make tools`, then commit the submodule
 
 **SELtrace** (**Project › Hardware**) opens the hardware design of the
 firmware: the SELtrace project (a `project.json` of kind `seltrace.project`) in the folder or
@@ -226,9 +230,10 @@ commands by hand.
 ## SEL projects
 
 **New SEL project…** (start page) makes a firmware project on SEL: the board or any part
-SEL builds (H503/H523/H533/H563, G071, G0B1 with SEL v0.6 to v0.8), RTOS, cooperative RTOS or a
-superloop, the tasks (each a generated handle and a body of yours), SEL as a submodule
-pinned to a release, CMake, SELect's hardware files. **Build**, **Debug / Release** and **Debug** (SELscope:
+SEL builds (H503/H523/H533/H563, G071, G0B1 with SEL v0.16, the release SELforge carries), RTOS,
+cooperative RTOS or a superloop, the tasks (each a generated handle and a body of yours), SEL
+from its release package (or, for the superloop, its sources as a submodule pinned to a
+release), CMake, SELect's hardware files. **Build**, **Debug / Release** and **Debug** (SELscope:
 flash, stop at reset) in the toolbar, **Project › Project settings…**, **Build › Flash**, **Project ›** SELect and SELtrace. Flash and
 Debug use the chosen ST-LINK, or the only one connected: never the first of several.
 
