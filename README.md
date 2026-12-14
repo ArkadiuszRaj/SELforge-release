@@ -49,7 +49,7 @@ SELforge looks for a newer release by itself and offers it at the bottom right: 
 
 ```sh
 selforge                    # the start page: recent folders, SSH hosts, a folder browser
-selforge ~/git/other/SELect # that folder
+selforge ~/git/demo-board   # that folder
 selforge src/main.cpp       # its folder, the file opened
 selforge --app .            # in a window of its own (Chromium, Chrome, Edge)
 selforge . --no-open        # only the server: open the printed address yourself
@@ -212,7 +212,7 @@ through a tunnel). They are looked for in this order:
 2. the installed packages (`sel-pinmux`, `sel-gdb-web` on PATH)
 3. SELforge's own: SEL is a submodule here, `import/SafeEmbeddedLibrary`, SEL's repository
    of the releases (`SafeEmbeddedLibrary-release`: a README and the release tags, no sources)
-   pinned to a release as in HAPLA; `make tools` (`tools/sel_tools.sh`) takes the built SELect
+   pinned to a release as in the other projects built on SEL; `make tools` (`tools/sel_tools.sh`) takes the built SELect
    and SELscope and the package `sel-<tag>.tgz` of that release from its GitHub Release. A
    newer release: `git -C import/SafeEmbeddedLibrary fetch --depth 1 origin tag vX.Y && git -C
    import/SafeEmbeddedLibrary checkout vX.Y`, `make tools`, then commit the submodule
@@ -239,5 +239,7 @@ Debug use the chosen ST-LINK, or the only one connected: never the first of seve
 
 ## Licence
 
-Copyright © 2026 Arkadiusz Raj (hijax_pl). GPL-3.0-only (`LICENSE`).
+Copyright © 2024–2026 Arkadiusz Raj. Freeware: free to use, also commercially, and to pass on
+unmodified; no warranty. The full text: [LICENSE](LICENSE); the components of other authors in
+a package and their licences: its THIRD-PARTY-NOTICES.
 
