@@ -39,7 +39,9 @@ included):
 
 On Windows the tasks and the SEL tools of a local folder are missing (they need a POSIX shell).
 
-The SHA-256 of every file is in the notes of the release.
+The SHA-256 of every file is in the notes of the release. The manual as PDF:
+[SELforge-manual.pdf](https://github.com/ArkadiuszRaj/SELforge-release/releases/latest/download/SELforge-manual.pdf),
+[SELforge-podrecznik.pdf](https://github.com/ArkadiuszRaj/SELforge-release/releases/latest/download/SELforge-podrecznik.pdf).
 
 ## Updates
 
