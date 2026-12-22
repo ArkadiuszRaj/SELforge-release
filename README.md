@@ -35,9 +35,9 @@ included):
 | Windows, portable | `selforge-<version>-win64.zip` | unzip anywhere, run `selforge.exe` |
 | Debian, Ubuntu | `selforge_<version>_amd64.deb` | `sudo apt install ./selforge_<version>_amd64.deb`; the menu entry, `selforge` on the command line |
 | any Linux | `selforge-<version>-x86_64.AppImage` | `chmod +x` and run it |
-| macOS (Apple silicon) | `selforge-<version>-macos-arm64.tar.gz` | `tar xzf …`, then `./install.sh` in its folder (`--user`: without the password) |
+| macOS (Apple silicon) | `selforge-<version>-macos-arm64.zip` | SELforge.app: drag it into Applications; not signed by Apple, so the first time System Settings › Privacy & Security › Open Anyway. For the Terminal: `…-macos-arm64.tar.gz` with `./install.sh` |
 
-On Windows the tasks and the SEL tools of a local folder are missing (they need a POSIX shell).
+Local Windows tasks use `cmd.exe`. For folder search, POSIX scripts and SEL project creation, open a Linux folder over SSH.
 
 The SHA-256 of every file is in the notes of the release. The manual as PDF:
 [SELforge-manual.pdf](https://github.com/ArkadiuszRaj/SELforge-release/releases/latest/download/SELforge-manual.pdf),
