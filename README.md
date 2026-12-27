@@ -7,8 +7,8 @@
 <p align="center">Embedded Development Studio: a light editor for C++, Python, Markdown and HTML, local or over SSH</p>
 
 A light editor for C++, Python, Markdown and HTML, local or over SSH, with
-terminals, tunnels and git; the editor of the SEL suite, next to SELect (`sel-pinmux`) and SELscope
-(SEL `tools/gdb-web`, `sel-gdb-web`).
+terminals, tunnels and git; the editor of the SEL suite, with the STM32 pin and clock planner
+built in (formerly SELect) and next to SELscope (SEL `tools/gdb-web`, `sel-gdb-web`).
 
 **Why:** VS Code brought the (passively cooled) machine down: cpptools ate all the RAM and
 swap, heavy builds ran in parallel until the SSDs shut down from the heat. So SELforge:
@@ -203,19 +203,27 @@ template). **Ctrl+Shift+B** runs the last one again.
 - a task's tab stays when it ends, ✓ or ✗; `file:line:col` of gcc, clang, Python is a link
   to the file at that place
 
-**SELect** (Project › Pins and clocks) and **SELscope** (Debug › SELscope without a session) start the planner (`sel-pinmux`, on the pin
-sheet shown or the folder of the file shown) and the debugger front end (`sel-gdb-web`) in
-a terminal tab; their page opens in a window of its own as soon as they serve it (over SSH:
-through a tunnel). They are looked for in this order:
+**The pin planner** (formerly SELect, now a part of SELforge): a `gpio*.csv`, a `*gpio*.xlsx` or a
+`pinmux.json` opens in a tab of the pins: the package of the part with the peripherals' signals, the
+GPIO table, the clocks and the clock plan, the checks against the part database; the menu **Pins**
+holds its commands (greyed with the reason without that tab), **Project › New pin project…** makes
+a project. It writes `gpio.csv`, `mcu_clocks.yaml`, `mcu_routes.yaml` and `pinmux.json` in place,
+for SEL's `gen_bsp.py`; the clock tree is evaluated as SEL's `gen_clocks.py` does, in TypeScript:
+SELforge needs no Python. Local folders only (over SSH the tab offers the file as text). The code:
+`src/server/select`, `src/client/select`; the part database: `tools/select/db` (its README).
 
-1. the SEL of the project itself, in or above the folder (a SEL tree's `tools/pinmux` and
-   built `tools/gdb-web`, a consumer's `import/SafeEmbeddedLibrary`, the checkouts next to
-   it): its version fits the project's files
-2. the installed packages (`sel-pinmux`, `sel-gdb-web` on PATH)
+**SELscope** (Debug › SELscope without a session) starts the debugger front end (`sel-gdb-web`) in
+a terminal tab; its page opens in a window of its own as soon as it serves it (over SSH:
+through a tunnel). It is looked for in this order:
+
+1. the SEL of the project itself, in or above the folder (a SEL tree's built `tools/gdb-web`, a
+   consumer's `import/SafeEmbeddedLibrary`, the checkouts next to it): its version fits the
+   project's files
+2. the installed package (`sel-gdb-web` on PATH)
 3. SELforge's own: SEL is a submodule here, `import/SafeEmbeddedLibrary`, SEL's repository
    of the releases (`SafeEmbeddedLibrary-release`: a README and the release tags, no sources)
-   pinned to a release as in the other projects built on SEL; `make tools` (`tools/sel_tools.sh`) takes the built SELect
-   and SELscope and the package `sel-<tag>.tgz` of that release from its GitHub Release. A
+   pinned to a release as in the other projects built on SEL; `make tools` (`tools/sel_tools.sh`) takes the built
+   SELscope and the package `sel-<tag>.tgz` of that release from its GitHub Release. A
    newer release: `git -C import/SafeEmbeddedLibrary fetch --depth 1 origin tag vX.Y && git -C
    import/SafeEmbeddedLibrary checkout vX.Y`, `make tools`, then commit the submodule
 
@@ -226,7 +234,7 @@ configuration in this folder (`hwconf/selconfig.json`), else the only SELtrace p
 Its viewer's service, `seltrace-gui`, comes from a SELtrace checkout beside or above the folder
 (`SELtrace/gui/bin/seltrace-gui.js`) or from PATH.
 
-`"tools": { "select": "…", "selview": "…", "seltrace": "…" }` in `~/.config/selforge/settings.json` gives the
+`"tools": { "selview": "…", "seltrace": "…" }` in `~/.config/selforge/settings.json` gives the
 commands by hand.
 
 ## SEL projects
@@ -235,8 +243,8 @@ commands by hand.
 SEL builds (H503/H523/H533/H563, G071, G0B1 with SEL v0.16, the release SELforge carries), RTOS,
 cooperative RTOS or a superloop, the tasks (each a generated handle and a body of yours), SEL
 from its release package (or, for the superloop, its sources as a submodule pinned to a
-release), CMake, SELect's hardware files. **Build**, **Debug / Release** and **Debug** (SELscope:
-flash, stop at reset) in the toolbar, **Project › Project settings…**, **Build › Flash**, **Project ›** SELect and SELtrace. Flash and
+release), CMake, the hardware files of the pin planner. **Build**, **Debug / Release** and **Debug** (SELscope:
+flash, stop at reset) in the toolbar, **Project › Project settings…**, **Build › Flash**, **Project ›** SELtrace, the pins in the tab of `hwconf/gpio.csv`. Flash and
 Debug use the chosen ST-LINK, or the only one connected: never the first of several.
 
 ## Licence
