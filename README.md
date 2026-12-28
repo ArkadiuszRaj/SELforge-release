@@ -232,7 +232,7 @@ firmware: the SELtrace project (a `project.json` of kind `seltrace.project`) in 
 beside it whose SELect link (`rules/select.json`, made by SELtrace's `select.link`) names a
 configuration in this folder (`hwconf/selconfig.json`), else the only SELtrace project there.
 Its viewer's service, `seltrace-gui`, comes from a SELtrace checkout beside or above the folder
-(`SELtrace/gui/bin/seltrace-gui.js`) or from PATH.
+(`SELtrace/gui/bin/seltrace-gui.js`), from PATH, or from SELtrace.app in Applications (macOS).
 
 `"tools": { "selview": "…", "seltrace": "…" }` in `~/.config/selforge/settings.json` gives the
 commands by hand.
