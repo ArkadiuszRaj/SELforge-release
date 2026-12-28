@@ -86,14 +86,15 @@ too, `src/view-shell/docs/manifest-interfejsu.md`.
 - a file changed on the disk: reloaded when it has no changes here; with changes, the tab
   turns yellow and saving asks before overwriting
 - **Markdown** opens rendered (images of the folder, tables, **Mermaid** diagrams drawn as
-  SVG); **Split** shows the text next to it, **✎ Edit** the text only. An **SVG** the same way
+  SVG); **Split** shows the text next to it (the page goes with
+  the text), **✎ Edit** the text only; its links open the files of the folder. An **SVG** the same way
 - **⎙ Print** (Ctrl+Alt+P): the rendered Markdown, an image, or the code with its colours
   and line numbers (the selected lines, else the file); **Save as PDF** in the print dialog
   makes the PDF
 - **CSV / TSV** in "rainbow" colours, a colour per column (the separator guessed: `,` `;`
   tab `|`); a field's column and its header name on hover
-- **images** (PNG, JPEG, GIF, WebP, …: fit, 1:1 with a click, Ctrl+wheel zoom) and **PDF**
-  (the browser's own viewer) open in a tab
+- **images** (PNG, JPEG, GIF, WebP, …: fit, 1:1 with a click, Ctrl+wheel zoom), **PDF** (the
+  browser's own viewer), **video** and **sound** open in a tab; HEIC and TIFF in the window on a Mac
 - **Download** (right click in the tree): a file, or a folder as `.tar.gz`, to this
   machine's downloads; from a host too
 - **Ctrl+`** the terminals (Ctrl+Shift+`: a new one); Ctrl+Shift+C / V copy and paste
